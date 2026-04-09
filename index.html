@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Facturación Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container no-print">
+        <div class="actions-header">
+            <button id="btn-add" class="btn btn-primary">Agregar Producto</button>
+            <button id="btn-print" class="btn btn-success">Generar e Imprimir Factura</button>
+        </div>
+    </div>
+
+    <!-- Contenedor de la Factura -->
+    <div id="factura" class="invoice-box">
+        <header class="invoice-header">
+            <div class="company-info">
+                <h1>SISTEMAS S.A.</h1>
+                <p>Desarrollo de Software a Medida</p>
+                <p>Calle  123, Asunción - Paraguay</p>
+                <p>Tel: +595 21 000 000</p>
+            </div>
+            <div class="invoice-details">
+                <h2>FACTURA</h2>
+                <p><strong>N°:</strong> <span id="invoice-num"></span></p>
+                <p><strong>Fecha:</strong> <input type="date" id="invoice-date" class="input-plain"></p>
+            </div>
+        </header>
+
+        <section class="client-section">
+            <div class="form-row">
+                <div class="field">
+                    <label>Cliente:</label>
+                    <input type="text" id="client-name" placeholder="Nombre completo" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label>RUC:</label>
+                    <input type="text" id="client-ruc" placeholder="RUC del cliente">
+                </div>
+                <div class="field">
+                    <label>CI:</label>
+                    <input type="text" id="client-ci" placeholder="Cédula de Identidad">
+                </div>
+            </div>
+        </section>
+
+        <table id="products-table">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th class="text-center">Cantidad</th>
+                    <th class="text-right">Precio Unitario</th>
+                    <th class="text-right">Subtotal</th>
+                    <th class="no-print">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filas dinámicas aquí -->
+            </tbody>
+        </table>
+
+        <footer class="invoice-footer">
+            <div class="totals-area">
+                <div class="total-row"><span>Subtotal General:</span> <span id="subtotal-gral">0.00</span></div>
+                <div class="total-row"><span>IVA (10%):</span> <span id="iva-10">0.00</span></div>
+                <div class="total-row final"><span>TOTAL A PAGAR:</span> <span id="total-final">0.00</span></div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
